@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PawPulse Rescue Quest — Client-Side Urgency ML Sandbox</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="utility-bar" role="region" aria-label="Demo scope">
+  <div class="container utility-inner">
+    <span class="pill-dot" aria-hidden="true"></span>
+    <span>Sandbox Demo · Built for PetFinder.my (RM) · 100% Browser ML · No Login</span>
+  </div>
+</div>
+
+<main class="container">
+  <section class="hero-grid" aria-label="Daily rescue quest">
+    <div class="hero-copy">
+      <p class="eyebrow">PawPulse Rescue Quest</p>
+      <h1>Spot the pets most likely to <span class="accent">wait longest.</span></h1>
+      <p class="subhead">A 60-second daily rescue check-in powered by a 114&nbsp;KB browser model.
+      No account, no LLM APIs, and no pet data leaving your device.</p>
+      <div class="cta-row">
+        <button id="btn-complete-quest" class="btn btn-primary" type="button">Complete today’s quest</button>
+        <button id="btn-jump-scorer" class="btn btn-ghost" type="button">Test the live model</button>
+      </div>
+      <p class="micro-note">Simulated listings and sponsor pool. No real payments are processed.</p>
+    </div>
+
+    <aside class="card quest-card" aria-labelledby="queue-heading">
+      <div class="card-head">
+        <div>
+          <h2 id="queue-heading">Today’s Boost Queue</h2>
+          <p class="muted small">Ranked by <code>Urgency = 100 × P(adoption speed ≥ 3)</code></p>
+        </div>
+        <span class="badge badge-neutral">Simulated</span>
+      </div>
+      <ul id="boost-queue-list" class="queue-list"></ul>
+      <div id="quest-pre-state" class="quest-footer">
+        <p class="small"><strong>Ready — takes ~60 seconds.</strong> Unlock a simulated sponsor boost for the top queue.</p>
+      </div>
+      <div id="quest-receipt-state" class="receipt-box" hidden aria-live="polite">
+        <div class="receipt-head"><strong>Quest complete · RM <span id="receipt-amount">25.00</span> simulated match unlocked</strong></div>
+        <ul class="receipt-lines">
+          <li>Routed to top-urgency listings passing the photo, bio, and health gate.</li>
+          <li>Per-rescuer cap active (20% max) — no single shelter can drain the pool.</li>
+        </ul>
+        <div class="receipt-actions">
+          <button id="btn-reset-quest" class="link-btn" type="button">Reset demo</button>
+          <button id="btn-inspect-ledger" class="link-btn link-accent" type="button">Inspect ledger →</button>
+        </div>
+      </div>
+    </aside>
+  </section>
+
+  <section class="proof-strip" aria-label="Model validation metrics">
+    <div class="proof-item"><strong>QWK 0.3762 · AUC 0.6903</strong><span>Kaggle notebook run, rescuer-grouped folds, ECE 0.0115</span></div>
+    <div class="proof-item"><strong>79.9% allocator precision</strong><span>Top-10% urgency vs 50.5% FIFO and 49.2% random</span></div>
+    <div class="proof-item"><strong>$0.00 AI inference cost</strong><span>114 KB JSON model runs locally in-browser</span></div>
+  </section>
+
+  <section id="workbench" class="workbench" aria-label="Interactive ML workbench">
+    <div class="tablist" role="tablist" aria-label="Workbench sections">
+      <button class="tab-btn" role="tab" id="tab-scorer" aria-controls="panel-scorer" aria-selected="true" tabindex="0" type="button">1. Score Any Pet (Live Model)</button>
+      <button class="tab-btn" role="tab" id="tab-ledger" aria-controls="panel-ledger" aria-selected="false" tabindex="-1" type="button">2. Sandbox Ledger &amp; Donor Intent</button>
+      <button class="tab-btn" role="tab" id="tab-econ" aria-controls="panel-econ" aria-selected="false" tabindex="-1" type="button">3. Unit Economics &amp; Validation</button>
+    </div>
+
+    <div id="panel-scorer" class="tab-panel card" role="tabpanel" aria-labelledby="tab-scorer">
+      <div class="panel-head">
+        <div>
+          <h2>Score any pet — real client-side model</h2>
+          <p class="muted small">Exported logistic regression (intake fields + TF-IDF bio). Text never leaves your browser.</p>
+        </div>
+        <span id="model-status" class="status-pill status-loading" aria-live="polite">Loading 114 KB browser model…</span>
+      </div>
+      <form id="pet-scorer-form" class="form-grid">
+        <label>Type
+          <select name="type"><option value="1">Dog</option><option value="2">Cat</option></select>
+        </label>
+        <label>Age (months)<input type="number" name="age" min="0" max="240" value="72" required></label>
+        <label>Photos<input type="number" name="photos" min="0" max="20" value="1" required></label>
+        <label>Fee (RM)<input type="number" name="fee" min="0" max="2000" value="0" required></label>
+        <label>Sterilized
+          <select name="sterilized"><option value="1">Yes</option><option value="2">No</option><option value="3">Not sure</option></select>
+        </label>
+        <label class="span-full">Description
+          <textarea name="description" rows="3">Friendly senior dog, shy at first, needs a loving home. Vaccinated and calm.</textarea>
+        </label>
+        <p id="quality-gate-warning" class="quality-warning span-full" role="alert" hidden></p>
+          <div class="form-actions span-full">
+          <button id="btn-score-pet" class="btn btn-primary" type="submit" disabled>Score pet</button>
+          <output id="score-output" class="score-output" aria-live="polite">Waiting for model weights…</output>
+        </div>
+      </form>
+    </div>
+
+    <div id="panel-ledger" class="tab-panel card" role="tabpanel" aria-labelledby="tab-ledger" hidden>
+      <div class="split-2">
+        <div>
+          <h2>Sandbox checkout + ledger</h2>
+          <p class="muted small">Allocates a simulated sponsor pool by urgency, quality gate (photo + 30-char bio + known health), 90/5/5 split, and a 20% per-rescuer cap. Sponsor match flagged at urgency ≥ 75.</p>
+          <form id="allocator-form" class="inline-form">
+            <label>Sponsor pool (RM)<input type="number" id="pool-input" min="10" step="10" value="500" required></label>
+            <button class="btn btn-primary" type="submit">Allocate pool</button>
+            <button id="btn-reset-ledger" class="btn btn-ghost" type="button">Reset ledger</button>
+          </form>
+          <div id="ledger-output" class="ledger-box" aria-live="polite">No allocations yet. Enter a pool in RM and run the allocator to generate a receipt.</div>
+          <p class="micro-note">Planned rail: Sponsor pledge → PetFinder.my / shelter payout → food, rescue, and vet care. This prototype holds no funds.</p>
+        </div>
+        <div class="sub-card secondary-panel" aria-label="Secondary illustrative donor-intent simulator">
+          <div class="card-head"><h3>Secondary: donor-intent simulator</h3><span class="badge badge-warn">Synthetic · illustrative only · AUC 0.702</span></div>
+          <p class="muted small">Illustrative ask-sizing control on synthetic data only — not a core validation claim and not live donor conversion.</p>
+          <div class="control-stack">
+            <label class="check-row"><input type="checkbox" id="di-returning" checked> Returning user</label>
+            <label class="check-row"><input type="checkbox" id="di-sponsor" checked> Sponsor match available (2× at Urgency ≥ 75)</label>
+            <label>Session minutes: <strong id="di-mins-val">2</strong>
+              <input type="range" id="di-mins" min="1" max="10" value="2"></label>
+          </div>
+          <dl class="metric-dl">
+            <div><dt>Suggested ask</dt><dd id="di-ask">RM 15</dd></div>
+            <div><dt>Sponsor unlock</dt><dd id="di-unlock">2× Active</dd></div>
+            <div><dt>Abuse-risk score</dt><dd id="di-risk">Low (0.08)</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+
+    <div id="panel-econ" class="tab-panel card" role="tabpanel" aria-labelledby="tab-econ" hidden>
+      <h2>Cost per 1,000 users &amp; validation</h2>
+      <p class="muted small">Current deployment is static-only on Cloudflare Pages: no D1 database and no Pages Functions are used today. Static asset requests are free and unlimited. Future scaling architecture could add Workers/Pages Functions (100,000 Worker requests/day on the free plan) and D1 for a persistent ledger; the paid cliff is $5/month Workers Paid with 10 million included requests/month.</p>
+      <table class="econ-table">
+        <thead><tr><th>Cost Driver</th><th>Estimate / 1,000 Users</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Client-side ML inference</td><td><strong>$0.00</strong></td><td>114 KB JSON bundle runs locally in browser</td></tr>
+          <tr><td>LLM APIs</td><td><strong>$0.00</strong></td><td>None used</td></tr>
+          <tr><td>Static hosting</td><td><strong>$0.00</strong></td><td>Cloudflare Pages free tier for this static demo</td></tr>
+          <tr><td>CDN static assets</td><td><strong>$0.00</strong></td><td>Static asset requests are free and unlimited on Cloudflare Pages</td></tr>
+          <tr><td>Payment rails</td><td>~3% + fixed</td><td>Applies only on real donations</td></tr>
+        </tbody>
+      </table>
+      <p class="small"><strong>Validation (Kaggle notebook):</strong> QWK 0.3762, slow AUC 0.6903, ECE 0.0115; allocator top-10% 79.9% slow vs FIFO 50.5% vs random 49.2%.
+      <strong>Break-even:</strong> at a 5% platform allocation, $100 in donations yields $5, covering one month of Workers Paid if future server functions are needed; the current static deployment remains $0.</p>
+    </div>
+  </section>
+
+  <section class="card demo-video" aria-labelledby="demo-video-heading">
+    <div class="panel-head">
+      <div>
+        <h2 id="demo-video-heading">Demo video (2:50)</h2>
+        <p class="muted small">No captions burned into the video. Captions are off by default; turn them on below, or open the transcript underneath.</p>
+      </div>
+      <button id="caption-toggle" class="btn btn-ghost" type="button" aria-pressed="false">Captions: Off</button>
+    </div>
+    <figure class="demo-figure">
+      <video id="pawpulse-video" controls preload="metadata" playsinline
+             poster="assets/pawpulse-demo-v1-poster.png" src="assets/pawpulse-demo-v1.mp4">
+        <track kind="captions" srclang="en" label="English" src="assets/pawpulse-demo-v1.vtt">
+        Your browser does not support embedded video. The transcript is underneath.
+      </video>
+      <figcaption class="muted small">PawPulse sandbox demo · synthetic listings · no real payments · QWK 0.3762 · AUC 0.6903 · allocator 79.9% vs FIFO 50.5%.</figcaption>
+    </figure>
+    <details id="video-transcript" class="video-transcript">
+      <summary>Transcript (underneath the video)</summary>
+      <div class="transcript-body">
+        <p>[0:00] Nearly half of shelter pets wait over a month, or are never adopted, while organic donations flow to the cutest puppies first.</p>
+        <p>[0:10] PawPulse uses a 114 KB browser model to route sponsor dollars to pets most likely to wait longest. Zero login, zero LLM APIs, zero pet data leaving your device.</p>
+        <p>[0:20] Everything here is sandbox mode on synthetic listings. No real payments are processed.</p>
+        <p>[0:32] A 60-second daily rescue quest unlocks a simulated RM 25 sponsor match for top-urgency pets passing the photo, bio, and health gate, with a 20% per-rescuer cap.</p>
+        <p>[0:50] This is not a hardcoded mockup. Tab One scores any pet directly in the browser with logistic regression and TF-IDF.</p>
+        <p>[1:08] Urgency equals 100 times the probability of waiting 31 days or longer. Removing photos or leaving a thin bio triggers the quality gate.</p>
+        <p>[1:30] Tab Two generates a transparent sandbox receipt: 90% shelter milestone, 5% platform operations, 5% payment fees and reserve.</p>
+        <p>[1:52] Sponsor matching doubles at Urgency 75 or higher. The donor-intent simulator is synthetic and illustrative only.</p>
+        <p>[2:10] Validation uses strict five-fold rescuer-grouped cross-validation, so every fold tests unseen shelters.</p>
+        <p>[2:30] QWK 0.3762, AUC 0.6903, ECE 0.0115. Allocator precision 79.9%, versus 50.5% FIFO and 49.2% random.</p>
+        <p>[2:42] Server AI cost is $0 on Cloudflare Pages, scaling to $5/month if server functions become necessary. Try the live demo above.</p>
+      </div>
+    </details>
+  </section>
+
+  <footer class="card footer-strip">
+    <p class="muted small">Client-side JSON inference · server inference $0.00 · model bundle 114 KB · synthetic pets · sandbox only · no login · description text stays in browser. <span class="notebook-placeholder" data-notebook-link-placeholder="public-before-submission">View reproducible Kaggle Notebook → (public link added before submission)</span></p>
+  </footer>
+</main>
+<script src="app.js" defer></script>
+</body>
+</html>

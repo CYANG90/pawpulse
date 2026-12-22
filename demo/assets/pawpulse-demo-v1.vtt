@@ -1,0 +1,34 @@
+WEBVTT
+
+00:00.000 --> 00:10.000
+Nearly half of shelter pets wait over a month, or are never adopted, while organic donations flow to the cutest puppies first.
+
+00:10.000 --> 00:20.000
+PawPulse uses a 114 KB browser model to route sponsor dollars to pets most likely to wait longest. Zero login, zero LLM APIs, zero pet data leaving your device.
+
+00:20.000 --> 00:32.000
+Everything here is sandbox mode on synthetic listings. No real payments are processed.
+
+00:32.000 --> 00:50.000
+A 60-second daily rescue quest unlocks a simulated RM 25 sponsor match for top-urgency pets passing the photo, bio, and health gate, with a 20% per-rescuer cap.
+
+00:50.000 --> 01:08.000
+This is not a hardcoded mockup. Tab One scores any pet directly in the browser with logistic regression and TF-IDF.
+
+01:08.000 --> 01:30.000
+Urgency equals 100 times the probability of waiting 31 days or longer. Removing photos or leaving a thin bio triggers the quality gate.
+
+01:30.000 --> 01:52.000
+Tab Two generates a transparent sandbox receipt: 90% shelter milestone, 5% platform operations, 5% payment fees and reserve.
+
+01:52.000 --> 02:10.000
+Sponsor matching doubles at Urgency 75 or higher. The donor-intent simulator below is synthetic and illustrative only.
+
+02:10.000 --> 02:30.000
+Validation uses strict five-fold rescuer-grouped cross-validation, so every fold tests unseen shelters.
+
+02:30.000 --> 02:42.000
+QWK 0.3762, AUC 0.6903, ECE 0.0115. Allocator precision 79.9%, versus 50.5% FIFO and 49.2% random.
+
+02:42.000 --> 02:50.000
+Server AI cost is $0 on Cloudflare Pages, scaling to $5/month if server functions become necessary. Try the live demo below.

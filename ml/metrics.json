@@ -1,0 +1,1012 @@
+{
+  "seed": 20261222,
+  "validation": "outer 5-fold StratifiedGroupKFold RescuerID (same as v2); inner 3-fold grouped for tuning",
+  "n_train": 14993,
+  "n_rescuers": 5595,
+  "slow_rate": 0.4973,
+  "v2_reference": {
+    "qwk": 0.315,
+    "slow_auc": 0.6815,
+    "slow_ece": 0.0198
+  },
+  "features": {
+    "cat": [
+      "Type",
+      "Breed1",
+      "Breed2",
+      "Gender",
+      "Color1",
+      "Color2",
+      "Color3",
+      "MaturitySize",
+      "FurLength",
+      "Vaccinated",
+      "Dewormed",
+      "Sterilized",
+      "Health",
+      "State"
+    ],
+    "num": [
+      "Age",
+      "Quantity",
+      "Fee",
+      "VideoAmt",
+      "PhotoAmt",
+      "desc_len",
+      "desc_words",
+      "name_present",
+      "breed2_present",
+      "color_count",
+      "age_x_photo",
+      "sent_pos",
+      "sent_neg",
+      "sent_urgent",
+      "sent_health",
+      "sent_trained",
+      "sent_story",
+      "sent_net",
+      "exclaim_rate",
+      "question_rate",
+      "caps_ratio",
+      "digit_rate",
+      "nonascii_rate",
+      "avg_word_len",
+      "has_phone",
+      "has_url",
+      "line_breaks",
+      "desc_missing"
+    ],
+    "word_tfidf": "1-2gram min_df3 max4000",
+    "char_tfidf": "char_wb 3-5 min_df5 max2000",
+    "svd_components": 48,
+    "sentiment_lexicons": {
+      "pos": 22,
+      "neg": 21,
+      "urgent": 15,
+      "health": 13,
+      "trained": 10,
+      "story": 14
+    }
+  },
+  "models": {
+    "base_blend": {
+      "qwk": 0.315,
+      "qwk_argmax": 0.315,
+      "accuracy": 0.3785,
+      "mae_expected": 0.9177,
+      "log_loss": 1.3906,
+      "slow_auc": 0.6815,
+      "slow_ece": 0.0198,
+      "slow_brier": 0.2253,
+      "calibration_bins": [
+        {
+          "bin": [
+            0.0,
+            0.1
+          ],
+          "n": 24,
+          "pred_mean": 0.0801,
+          "obs_rate": 0.125
+        },
+        {
+          "bin": [
+            0.1,
+            0.2
+          ],
+          "n": 424,
+          "pred_mean": 0.1675,
+          "obs_rate": 0.2571
+        },
+        {
+          "bin": [
+            0.2,
+            0.3
+          ],
+          "n": 1619,
+          "pred_mean": 0.2578,
+          "obs_rate": 0.2909
+        },
+        {
+          "bin": [
+            0.3,
+            0.4
+          ],
+          "n": 2804,
+          "pred_mean": 0.3516,
+          "obs_rate": 0.3606
+        },
+        {
+          "bin": [
+            0.4,
+            0.5
+          ],
+          "n": 3004,
+          "pred_mean": 0.4495,
+          "obs_rate": 0.4358
+        },
+        {
+          "bin": [
+            0.5,
+            0.6
+          ],
+          "n": 2569,
+          "pred_mean": 0.5488,
+          "obs_rate": 0.538
+        },
+        {
+          "bin": [
+            0.6,
+            0.7
+          ],
+          "n": 2122,
+          "pred_mean": 0.649,
+          "obs_rate": 0.623
+        },
+        {
+          "bin": [
+            0.7,
+            0.8
+          ],
+          "n": 1544,
+          "pred_mean": 0.7469,
+          "obs_rate": 0.7241
+        },
+        {
+          "bin": [
+            0.8,
+            0.9
+          ],
+          "n": 770,
+          "pred_mean": 0.8396,
+          "obs_rate": 0.8234
+        },
+        {
+          "bin": [
+            0.9,
+            1.0
+          ],
+          "n": 113,
+          "pred_mean": 0.9257,
+          "obs_rate": 0.8584
+        }
+      ],
+      "fold_qwk_mean": 0.315,
+      "fold_qwk_sd": 0.0103,
+      "fold_qwk": [
+        0.3082,
+        0.3065,
+        0.332,
+        0.3064,
+        0.3217
+      ]
+    },
+    "logreg_text": {
+      "qwk": 0.2461,
+      "qwk_argmax": 0.2461,
+      "accuracy": 0.3448,
+      "mae_expected": 0.945,
+      "log_loss": 1.5401,
+      "slow_auc": 0.641,
+      "slow_ece": 0.0958,
+      "slow_brier": 0.247,
+      "calibration_bins": [
+        {
+          "bin": [
+            0.0,
+            0.1
+          ],
+          "n": 409,
+          "pred_mean": 0.0712,
+          "obs_rate": 0.2861
+        },
+        {
+          "bin": [
+            0.1,
+            0.2
+          ],
+          "n": 1255,
+          "pred_mean": 0.1538,
+          "obs_rate": 0.3323
+        },
+        {
+          "bin": [
+            0.2,
+            0.3
+          ],
+          "n": 1797,
+          "pred_mean": 0.2523,
+          "obs_rate": 0.3684
+        },
+        {
+          "bin": [
+            0.3,
+            0.4
+          ],
+          "n": 2057,
+          "pred_mean": 0.3509,
+          "obs_rate": 0.4103
+        },
+        {
+          "bin": [
+            0.4,
+            0.5
+          ],
+          "n": 2080,
+          "pred_mean": 0.45,
+          "obs_rate": 0.4707
+        },
+        {
+          "bin": [
+            0.5,
+            0.6
+          ],
+          "n": 2036,
+          "pred_mean": 0.5497,
+          "obs_rate": 0.4971
+        },
+        {
+          "bin": [
+            0.6,
+            0.7
+          ],
+          "n": 1820,
+          "pred_mean": 0.6482,
+          "obs_rate": 0.5824
+        },
+        {
+          "bin": [
+            0.7,
+            0.8
+          ],
+          "n": 1611,
+          "pred_mean": 0.748,
+          "obs_rate": 0.617
+        },
+        {
+          "bin": [
+            0.8,
+            0.9
+          ],
+          "n": 1357,
+          "pred_mean": 0.8473,
+          "obs_rate": 0.678
+        },
+        {
+          "bin": [
+            0.9,
+            1.0
+          ],
+          "n": 571,
+          "pred_mean": 0.9355,
+          "obs_rate": 0.7898
+        }
+      ],
+      "fold_qwk_mean": 0.2461,
+      "fold_qwk_sd": 0.0193,
+      "fold_qwk": [
+        0.2762,
+        0.2245,
+        0.2522,
+        0.252,
+        0.2257
+      ]
+    },
+    "hgb_text_svd": {
+      "qwk": 0.3075,
+      "qwk_argmax": 0.3075,
+      "accuracy": 0.374,
+      "mae_expected": 0.9071,
+      "log_loss": 1.4756,
+      "slow_auc": 0.6768,
+      "slow_ece": 0.059,
+      "slow_brier": 0.2301,
+      "calibration_bins": [
+        {
+          "bin": [
+            0.0,
+            0.1
+          ],
+          "n": 97,
+          "pred_mean": 0.0756,
+          "obs_rate": 0.1856
+        },
+        {
+          "bin": [
+            0.1,
+            0.2
+          ],
+          "n": 914,
+          "pred_mean": 0.16,
+          "obs_rate": 0.2626
+        },
+        {
+          "bin": [
+            0.2,
+            0.3
+          ],
+          "n": 1934,
+          "pred_mean": 0.2519,
+          "obs_rate": 0.334
+        },
+        {
+          "bin": [
+            0.3,
+            0.4
+          ],
+          "n": 2304,
+          "pred_mean": 0.3508,
+          "obs_rate": 0.3819
+        },
+        {
+          "bin": [
+            0.4,
+            0.5
+          ],
+          "n": 2310,
+          "pred_mean": 0.4493,
+          "obs_rate": 0.4325
+        },
+        {
+          "bin": [
+            0.5,
+            0.6
+          ],
+          "n": 2098,
+          "pred_mean": 0.5479,
+          "obs_rate": 0.4976
+        },
+        {
+          "bin": [
+            0.6,
+            0.7
+          ],
+          "n": 1863,
+          "pred_mean": 0.6495,
+          "obs_rate": 0.5937
+        },
+        {
+          "bin": [
+            0.7,
+            0.8
+          ],
+          "n": 1670,
+          "pred_mean": 0.7479,
+          "obs_rate": 0.6784
+        },
+        {
+          "bin": [
+            0.8,
+            0.9
+          ],
+          "n": 1260,
+          "pred_mean": 0.8478,
+          "obs_rate": 0.746
+        },
+        {
+          "bin": [
+            0.9,
+            1.0
+          ],
+          "n": 543,
+          "pred_mean": 0.9333,
+          "obs_rate": 0.8287
+        }
+      ],
+      "fold_qwk_mean": 0.3075,
+      "fold_qwk_sd": 0.0101,
+      "fold_qwk": [
+        0.295,
+        0.3066,
+        0.326,
+        0.3051,
+        0.3049
+      ]
+    },
+    "blend_text": {
+      "qwk": 0.305,
+      "qwk_argmax": 0.305,
+      "accuracy": 0.3759,
+      "mae_expected": 0.9106,
+      "log_loss": 1.4178,
+      "slow_auc": 0.6788,
+      "slow_ece": 0.0402,
+      "slow_brier": 0.2275,
+      "calibration_bins": [
+        {
+          "bin": [
+            0.0,
+            0.1
+          ],
+          "n": 64,
+          "pred_mean": 0.0759,
+          "obs_rate": 0.1406
+        },
+        {
+          "bin": [
+            0.1,
+            0.2
+          ],
+          "n": 713,
+          "pred_mean": 0.1613,
+          "obs_rate": 0.2454
+        },
+        {
+          "bin": [
+            0.2,
+            0.3
+          ],
+          "n": 1763,
+          "pred_mean": 0.2534,
+          "obs_rate": 0.3159
+        },
+        {
+          "bin": [
+            0.3,
+            0.4
+          ],
+          "n": 2439,
+          "pred_mean": 0.3507,
+          "obs_rate": 0.3612
+        },
+        {
+          "bin": [
+            0.4,
+            0.5
+          ],
+          "n": 2671,
+          "pred_mean": 0.45,
+          "obs_rate": 0.4616
+        },
+        {
+          "bin": [
+            0.5,
+            0.6
+          ],
+          "n": 2355,
+          "pred_mean": 0.5499,
+          "obs_rate": 0.507
+        },
+        {
+          "bin": [
+            0.6,
+            0.7
+          ],
+          "n": 2076,
+          "pred_mean": 0.6486,
+          "obs_rate": 0.6007
+        },
+        {
+          "bin": [
+            0.7,
+            0.8
+          ],
+          "n": 1592,
+          "pred_mean": 0.7481,
+          "obs_rate": 0.6985
+        },
+        {
+          "bin": [
+            0.8,
+            0.9
+          ],
+          "n": 1042,
+          "pred_mean": 0.8457,
+          "obs_rate": 0.7821
+        },
+        {
+          "bin": [
+            0.9,
+            1.0
+          ],
+          "n": 278,
+          "pred_mean": 0.9285,
+          "obs_rate": 0.8381
+        }
+      ],
+      "fold_qwk_mean": 0.3051,
+      "fold_qwk_sd": 0.011,
+      "fold_qwk": [
+        0.3079,
+        0.2927,
+        0.3222,
+        0.3091,
+        0.2937
+      ]
+    },
+    "blend_all": {
+      "qwk": 0.3199,
+      "qwk_argmax": 0.3199,
+      "accuracy": 0.3813,
+      "mae_expected": 0.9086,
+      "log_loss": 1.3757,
+      "slow_auc": 0.6906,
+      "slow_ece": 0.0161,
+      "slow_brier": 0.2225,
+      "calibration_bins": [
+        {
+          "bin": [
+            0.0,
+            0.1
+          ],
+          "n": 17,
+          "pred_mean": 0.0784,
+          "obs_rate": 0.2941
+        },
+        {
+          "bin": [
+            0.1,
+            0.2
+          ],
+          "n": 403,
+          "pred_mean": 0.167,
+          "obs_rate": 0.2357
+        },
+        {
+          "bin": [
+            0.2,
+            0.3
+          ],
+          "n": 1584,
+          "pred_mean": 0.2572,
+          "obs_rate": 0.2746
+        },
+        {
+          "bin": [
+            0.3,
+            0.4
+          ],
+          "n": 2764,
+          "pred_mean": 0.352,
+          "obs_rate": 0.356
+        },
+        {
+          "bin": [
+            0.4,
+            0.5
+          ],
+          "n": 3020,
+          "pred_mean": 0.4492,
+          "obs_rate": 0.4341
+        },
+        {
+          "bin": [
+            0.5,
+            0.6
+          ],
+          "n": 2580,
+          "pred_mean": 0.5478,
+          "obs_rate": 0.5264
+        },
+        {
+          "bin": [
+            0.6,
+            0.7
+          ],
+          "n": 2146,
+          "pred_mean": 0.6479,
+          "obs_rate": 0.6328
+        },
+        {
+          "bin": [
+            0.7,
+            0.8
+          ],
+          "n": 1568,
+          "pred_mean": 0.7468,
+          "obs_rate": 0.7372
+        },
+        {
+          "bin": [
+            0.8,
+            0.9
+          ],
+          "n": 790,
+          "pred_mean": 0.8415,
+          "obs_rate": 0.8253
+        },
+        {
+          "bin": [
+            0.9,
+            1.0
+          ],
+          "n": 121,
+          "pred_mean": 0.923,
+          "obs_rate": 0.843
+        }
+      ],
+      "fold_qwk_mean": 0.32,
+      "fold_qwk_sd": 0.0097,
+      "fold_qwk": [
+        0.3213,
+        0.3237,
+        0.3356,
+        0.308,
+        0.3116
+      ]
+    },
+    "final_tuned": {
+      "qwk": 0.3746,
+      "qwk_argmax": 0.3245,
+      "accuracy": 0.3565,
+      "mae_expected": 0.9232,
+      "log_loss": 1.3676,
+      "slow_auc": 0.6894,
+      "slow_ece": 0.0061,
+      "slow_brier": 0.2225,
+      "calibration_bins": [
+        {
+          "bin": [
+            0.0,
+            0.1
+          ],
+          "n": 3,
+          "pred_mean": 0.0,
+          "obs_rate": 0.0
+        },
+        {
+          "bin": [
+            0.1,
+            0.2
+          ],
+          "n": 19,
+          "pred_mean": 0.1698,
+          "obs_rate": 0.2632
+        },
+        {
+          "bin": [
+            0.2,
+            0.3
+          ],
+          "n": 1424,
+          "pred_mean": 0.2737,
+          "obs_rate": 0.2654
+        },
+        {
+          "bin": [
+            0.3,
+            0.4
+          ],
+          "n": 3797,
+          "pred_mean": 0.3535,
+          "obs_rate": 0.3447
+        },
+        {
+          "bin": [
+            0.4,
+            0.5
+          ],
+          "n": 3315,
+          "pred_mean": 0.4535,
+          "obs_rate": 0.4555
+        },
+        {
+          "bin": [
+            0.5,
+            0.6
+          ],
+          "n": 2196,
+          "pred_mean": 0.546,
+          "obs_rate": 0.5492
+        },
+        {
+          "bin": [
+            0.6,
+            0.7
+          ],
+          "n": 2543,
+          "pred_mean": 0.6606,
+          "obs_rate": 0.6642
+        },
+        {
+          "bin": [
+            0.7,
+            0.8
+          ],
+          "n": 1066,
+          "pred_mean": 0.7616,
+          "obs_rate": 0.7777
+        },
+        {
+          "bin": [
+            0.8,
+            0.9
+          ],
+          "n": 623,
+          "pred_mean": 0.8344,
+          "obs_rate": 0.8411
+        },
+        {
+          "bin": [
+            0.9,
+            1.0
+          ],
+          "n": 7,
+          "pred_mean": 0.9718,
+          "obs_rate": 0.8571
+        }
+      ],
+      "fold_qwk_mean": 0.3744,
+      "fold_qwk_sd": 0.0127,
+      "fold_qwk": [
+        0.3654,
+        0.3873,
+        0.3918,
+        0.3675,
+        0.36
+      ]
+    }
+  },
+  "per_fold_tuning": [
+    {
+      "w_base_blend": 0.5,
+      "w_logreg_text": 0.25,
+      "temperature": 1.3,
+      "thresholds": [
+        1.906,
+        2.2186,
+        2.509,
+        2.809
+      ],
+      "inner_qwk_thresholded": 0.3903,
+      "inner_log_loss": 1.3688
+    },
+    {
+      "w_base_blend": 0.5,
+      "w_logreg_text": 0.4,
+      "temperature": 1.3,
+      "thresholds": [
+        1.8792,
+        2.2428,
+        2.5798,
+        2.7854
+      ],
+      "inner_qwk_thresholded": 0.3724,
+      "inner_log_loss": 1.3718
+    },
+    {
+      "w_base_blend": 0.75,
+      "w_logreg_text": 0.25,
+      "temperature": 1.3,
+      "thresholds": [
+        0.5,
+        2.173,
+        2.5785,
+        2.7327
+      ],
+      "inner_qwk_thresholded": 0.3657,
+      "inner_log_loss": 1.3814
+    },
+    {
+      "w_base_blend": 0.5,
+      "w_logreg_text": 0.25,
+      "temperature": 1.5,
+      "thresholds": [
+        0.5,
+        2.2723,
+        2.534,
+        2.7422
+      ],
+      "inner_qwk_thresholded": 0.3746,
+      "inner_log_loss": 1.3793
+    },
+    {
+      "w_base_blend": 0.5,
+      "w_logreg_text": 0.4,
+      "temperature": 1.3,
+      "thresholds": [
+        0.5,
+        2.1801,
+        2.5484,
+        2.8261
+      ],
+      "inner_qwk_thresholded": 0.3792,
+      "inner_log_loss": 1.3736
+    }
+  ],
+  "boost_queue_lift_oof_final": {
+    "base_slow_rate": 0.4973,
+    "top10pct_slow_rate": 0.8105,
+    "top10pct_captures_slow_share": 0.163,
+    "top20pct_slow_rate": 0.7573,
+    "top20pct_captures_slow_share": 0.3046,
+    "top30pct_slow_rate": 0.7076,
+    "top30pct_captures_slow_share": 0.4269
+  },
+  "subgroups_oof_final": {
+    "dog": {
+      "n": 8132,
+      "slow_rate": 0.5365,
+      "qwk": 0.3938,
+      "slow_auc": 0.6952
+    },
+    "cat": {
+      "n": 6861,
+      "slow_rate": 0.4508,
+      "qwk": 0.3277,
+      "slow_auc": 0.6723
+    },
+    "age_le_3mo": {
+      "n": 7952,
+      "slow_rate": 0.4098,
+      "qwk": 0.2844,
+      "slow_auc": 0.6412
+    },
+    "age_4_12mo": {
+      "n": 4259,
+      "slow_rate": 0.5945,
+      "qwk": 0.325,
+      "slow_auc": 0.6708
+    },
+    "age_gt_12mo": {
+      "n": 2782,
+      "slow_rate": 0.5985,
+      "qwk": 0.3943,
+      "slow_auc": 0.7149
+    },
+    "no_photo": {
+      "n": 341,
+      "slow_rate": 0.7243,
+      "qwk": 0.3259,
+      "slow_auc": 0.6687
+    },
+    "has_photo": {
+      "n": 14652,
+      "slow_rate": 0.492,
+      "qwk": 0.3705,
+      "slow_auc": 0.6869
+    },
+    "desc_present": {
+      "n": 14993,
+      "slow_rate": 0.4973,
+      "qwk": 0.3746,
+      "slow_auc": 0.6894
+    }
+  },
+  "confusion_matrix_oof_final": [
+    [
+      15,
+      169,
+      124,
+      43,
+      59
+    ],
+    [
+      102,
+      1178,
+      1128,
+      399,
+      283
+    ],
+    [
+      61,
+      1069,
+      1574,
+      725,
+      608
+    ],
+    [
+      37,
+      681,
+      1188,
+      627,
+      726
+    ],
+    [
+      27,
+      347,
+      963,
+      909,
+      1951
+    ]
+  ],
+  "per_class_oof_final": {
+    "0": {
+      "support": 410,
+      "precision": 0.062,
+      "recall": 0.0366
+    },
+    "1": {
+      "support": 3090,
+      "precision": 0.342,
+      "recall": 0.3812
+    },
+    "2": {
+      "support": 4037,
+      "precision": 0.3163,
+      "recall": 0.3899
+    },
+    "3": {
+      "support": 3259,
+      "precision": 0.232,
+      "recall": 0.1924
+    },
+    "4": {
+      "support": 4197,
+      "precision": 0.5379,
+      "recall": 0.4649
+    }
+  },
+  "aggregate_text_terms": {
+    "slow_leaning": [
+      "needs home",
+      "female puppy",
+      "ve been",
+      "him and",
+      "most of",
+      "doggie",
+      "friendly with",
+      "of food",
+      "is good",
+      "for her",
+      "puchong",
+      "to spay",
+      "loving owner",
+      "dog adoption",
+      "she had",
+      "security",
+      "facebook",
+      "total",
+      "puppies and",
+      "hind"
+    ],
+    "fast_leaning": [
+      "been adopted",
+      "well with",
+      "her the",
+      "sunway",
+      "bottle",
+      "utama",
+      "cat who",
+      "cats in",
+      "eating",
+      "cat lover",
+      "very playful",
+      "pick up",
+      "thanks to",
+      "living in",
+      "of his",
+      "ticks",
+      "pet shop",
+      "quiet and",
+      "if there",
+      "pure breed"
+    ]
+  },
+  "test_aggregate_only": {
+    "n": 3972,
+    "final_tuning_full_train": {
+      "w_base_blend": 0.5,
+      "w_logreg_text": 0.25,
+      "temperature": 1.3,
+      "thresholds": [
+        1.9004,
+        2.188,
+        2.5576,
+        2.7945
+      ],
+      "inner_qwk_thresholded": 0.3868,
+      "inner_log_loss": 1.3652
+    },
+    "pred_class_share": {
+      "0": 0.0398,
+      "1": 0.1689,
+      "2": 0.3162,
+      "3": 0.1823,
+      "4": 0.2928
+    },
+    "urgency_percentiles": {
+      "10": 29.6,
+      "25": 40.2,
+      "50": 47.0,
+      "75": 66.5,
+      "90": 78.1
+    }
+  },
+  "photo_features": "not included: no image files in PC quarantine (checked); download route needs signed-in Kaggle browser",
+  "dropped": [
+    "Name",
+    "PetID",
+    "RescuerID (group only)",
+    "raw Description (features only, stays on PC)"
+  ]
+}
