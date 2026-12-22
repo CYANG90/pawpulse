@@ -1,0 +1,22 @@
+name: unpack
+on:
+  push:
+    paths: ["pawpulse-github-repo.zip"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -o pawpulse-github-repo.zip -d /tmp/pkg
+          cp -a /tmp/pkg/github-repo/. .
+          rm -f pawpulse-github-repo.zip
+          rm -f .github/workflows/unpack.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Publish updated PawPulse package contents" || echo "no changes"
+          git push
