@@ -1,9 +1,9 @@
 # PawPulse: Calibrated Urgency Routing for Overlooked Shelter Pets
 
 Live demo: https://pawpulse-9g9.pages.dev/ (no login; sandbox demo)
-Demo video: embedded on the live demo page; public video link pending upload
-Kaggle notebook: public link pending (private reproduction run completed)
-GitHub: repository package prepared; public link pending
+Demo video: https://pawpulse-9g9.pages.dev/assets/pawpulse-demo-v1.mp4 (2:50; also embedded on the live demo page with captions underneath, off by default)
+Kaggle notebook: https://www.kaggle.com/code/choucheeyang/pawpulse-mlv3
+GitHub: https://github.com/CYANG90/pawpulse
 
 ## 1. Problem and thesis
 

@@ -3,6 +3,9 @@
 Calibrated urgency routing for overlooked shelter pets.
 
 Live demo: https://pawpulse-9g9.pages.dev/
+Demo video: https://pawpulse-9g9.pages.dev/assets/pawpulse-demo-v1.mp4
+Kaggle notebook: https://www.kaggle.com/code/choucheeyang/pawpulse-mlv3
+GitHub: https://github.com/CYANG90/pawpulse
 
 PawPulse ranks pets by Urgency = 100 x P(AdoptionSpeed >= 3), using a 114 KB client-side JSON model. The demo includes a Boost Queue, Daily Rescue Quest, live Score Any Pet model, sandbox allocator ledger, completeness gate, 20% per-rescuer cap, 90/5/5 split, embedded demo video, and captions underneath the video with captions off by default.
 
